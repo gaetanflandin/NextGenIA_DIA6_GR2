@@ -12,13 +12,13 @@ Inputs: `traces-td1.csv`, `reference-td1.csv`, `atelier-routage.py`,
 The original four day files are kept unchanged in `td3/`.
 
 Outputs:
-- `td3/configuration-comparison-en.csv`: the six required configurations.
+- `td3/configuration-comparison-en.csv`: the six required configurations plus Pair B's fully priced quorum.
 - `td3/cost-evidence.csv`: one line per selected attempt and configuration, with
   the trace cell ID, token counts, price, date and computed equivalent.
 - `td3/routing-decisions.csv`: per-question decisions from the existing TD2 router.
 
 The outcome columns belong to Pair B. They are initially blank. The default
-command preserves their values if already filled for the same panel and threshold.
+command preserves their values if already filled for the same panel and threshold, including when migrating the earlier Pair A configuration names.
 For an independent check, `python td3/compute_costs.py --outcomes` fills the
 outcome columns with a simple majority of executed integer values (no reference
 used in voting), compared with the reference afterward. Pair B must verify

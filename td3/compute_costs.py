@@ -111,12 +111,13 @@ def main():
                                 calls="; ".join(map(label,called)), final_model=label(final) if final else NA,
                                 note=note))
     configs = [
-        ("GPT-OSS-20B alone", [B], None),
-        ("GPT-OSS-120B alone", [A], None),
-        ("Day model alone", [DAY], None),
-        ("TD2 2-of-3", [A,C,D], 2),
-        ("Day 2-of-3", [A,B,DAY], 2),
-        ("TD2 routing", None, None),
+        ("gpt-oss-20b alone", [B], None),
+        ("gpt-oss-120b alone", [A], None),
+        ("day model alone", [DAY], None),
+        ("2-of-3 quorum of TD 2", [A,C,D], 2),
+        ("2-of-3 quorum of the day", [A,B,DAY], 2),
+        ("2-of-3 quorum fully priced", [A,B,D], 2),
+        ("routing rule of TD 2", None, None),
     ]
     table, audit = [], []
     for name,panel,k in configs:
@@ -225,12 +226,27 @@ def main():
     target = TD / ("modified-case-table.csv" if args.modified else "configuration-comparison-en.csv")
     if target.exists() and not args.outcomes:
         # Keep Pair B's outcomes if already completed; reject mismatched configurations.
-        previous = {r["configuration"]:r for r in read(target)}
+        aliases = {
+            "GPT-OSS-20B alone": "gpt-oss-20b alone",
+            "GPT-OSS-120B alone": "gpt-oss-120b alone",
+            "Day model alone": "day model alone",
+            "TD2 2-of-3": "2-of-3 quorum of TD 2",
+            "Day 2-of-3": "2-of-3 quorum of the day",
+            "TD2 routing": "routing rule of TD 2",
+        }
+        previous = {}
+        for old in read(target):
+            name = aliases.get(old["configuration"], old["configuration"])
+            if name in previous:
+                raise ValueError(f"Duplicate configuration after renaming: {name}")
+            previous[name] = old
         for r in table:
-            old=previous.get(r["configuration"],{})
-            if old.get("panel")==r["panel"] and old.get("threshold")==r["threshold"]:
-                for field in ("correct","incorrect","abstentions"):
-                    r[field]=old.get(field,"")
+            old = previous.get(r["configuration"])
+            if old is not None:
+                if old["panel"] != r["panel"] or old["threshold"] != r["threshold"]:
+                    raise ValueError(f"Cannot preserve outcomes for changed configuration: {r['configuration']}")
+                for field in ("correct", "incorrect", "abstentions"):
+                    r[field] = old.get(field, "")
     write(target,FIELDS,table)
     write(TD / f"cost-evidence{suffix}.csv",list(audit[0]),audit)
     write(TD / f"routing-decisions{suffix}.csv",list(route_notes[0]),route_notes)
