@@ -49,7 +49,27 @@ Where:
 - Below this value, one configuration may be cheaper.
 - Above this value, the other configuration may become cheaper.
 
-The numerical tipping point will be calculated using the final configuration table and decision from pairs A and B.
+Pair A's cost review supplies the API-equivalent call costs; Pair B's outcome table supplies the correct, incorrect and abstention counts. Combining those results with Pair B's assumed error cost of 200 USD and abstention cost of 2 USD gives:
+
+| Configuration | Pair A call cost per question (USD) | Pair B outcomes (correct / incorrect / abstentions) | Total per question (USD) |
+|---|---:|---:|---:|
+| `gpt-oss-20b` alone | 0.000212419 | 18 / 2 / 0 | 20.000212419 |
+| `gpt-oss-120b` alone | 0.0003848485 | 19 / 1 / 0 | 10.0003848485 |
+| Fully priced 2-of-3 quorum (configuration 7) | 0.0016533875 | 19 / 0 / 1 | 0.1016533875 |
+
+For the tipping point, we compare configuration 7 (A) with `gpt-oss-120b` alone (B), the lowest-cost single-model alternative:
+
+- Configuration 7: \(c_A=0.0016533875\), \(e_A=0\), \(a_A=1\).
+- Configuration 2: \(c_B=0.0003848485\), \(e_B=1\), \(a_B=0\).
+- Abstention cost: \(A=2\) USD.
+
+\[
+E^* =
+\frac{20(0.0003848485-0.0016533875)+(0-1)\times2}{0-1}
+=2.02537078\text{ USD}
+\]
+
+Below approximately 2.03 USD per incorrect answer, configuration 2 has the lower total cost. Above that value, configuration 7 has the lower total cost, assuming the abstention cost remains 2 USD. With the decision table's error cost of 200 USD, configuration 7's observed total is 0.101653 USD per question, compared with 10.000385 USD for configuration 2.
 
 If both configurations have the same number of incorrect answers, changing the error cost cannot change their ranking. In that case, another variable, such as call cost or abstention cost, must be studied.
 
@@ -114,7 +134,13 @@ ErrorCostPerQuestion=0.301\times E
 
 The recommendation must then be checked again using the actual call cost and abstention cost of the selected configuration.
 
-The final uncertainty calculation must use the error count of the configuration selected by pair B. The day-model interval above is only the result for the day model alone.
+Pair B's selected configuration is the fully priced 2-of-3 quorum (configuration 7): 19 correct answers, 0 incorrect answers and 1 abstention out of 20. Its observed error rate is 0%. Its Wilson 95% confidence interval is approximately:
+
+\[
+[0\%,16.11\%]
+\]
+
+Using the upper bound as a conservative scenario, the error contribution is approximately \(0.1611\times E\). At the assumed error cost of 200 USD, that is approximately 32.22 USD per question. Adding the observed abstention cost (1 out of 20, or 0.10 USD per question) and call cost (0.001653 USD per question) gives a conservative total of approximately 32.32 USD per question. This exceeds the 10.000385 USD observed total for configuration 2, so the recommendation for configuration 7 is not robust to this upper-bound scenario. The interval reflects uncertainty from the small sample; it does not change the observed result.
 
 ## 3. Limitations
 
@@ -159,6 +185,6 @@ The final recommendation must therefore consider:
 - The cost of an abstention.
 - The uncertainty of the observed error frequency.
 
-The final numerical tipping point and the robustness check will be completed using the configuration table and decision provided by pairs A and B.
+For the selected comparison, the tipping point is approximately 2.03 USD per incorrect answer. At the assumed error cost of 200 USD, configuration 7 has the lower observed total; however, its Wilson upper-bound scenario is more expensive than configuration 2. The recommendation should therefore be treated as uncertain given the sample of twenty questions.
 
 These results should be interpreted only within the limits of the twenty-question experiment.
