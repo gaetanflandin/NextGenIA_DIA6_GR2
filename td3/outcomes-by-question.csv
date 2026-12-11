@@ -1,0 +1,141 @@
+configuration,case_id,panel,k,member_values,value,reference,outcome
+gpt-oss-20b alone,C01,openai/gpt-oss-20b,1,792800,792800,792800,correct
+gpt-oss-20b alone,C02,openai/gpt-oss-20b,1,0,0,590320,incorrect
+gpt-oss-20b alone,C03,openai/gpt-oss-20b,1,936350,936350,936350,correct
+gpt-oss-20b alone,C04,openai/gpt-oss-20b,1,2826250,2826250,2826250,correct
+gpt-oss-20b alone,C05,openai/gpt-oss-20b,1,38480,38480,38480,correct
+gpt-oss-20b alone,C06,openai/gpt-oss-20b,1,0,0,0,correct
+gpt-oss-20b alone,C07,openai/gpt-oss-20b,1,13970,13970,13970,correct
+gpt-oss-20b alone,C08,openai/gpt-oss-20b,1,388500,388500,605580,incorrect
+gpt-oss-20b alone,C09,openai/gpt-oss-20b,1,487980,487980,487980,correct
+gpt-oss-20b alone,C10,openai/gpt-oss-20b,1,558980,558980,558980,correct
+gpt-oss-20b alone,C11,openai/gpt-oss-20b,1,446690,446690,446690,correct
+gpt-oss-20b alone,C12,openai/gpt-oss-20b,1,1666490,1666490,1666490,correct
+gpt-oss-20b alone,C13,openai/gpt-oss-20b,1,107740,107740,107740,correct
+gpt-oss-20b alone,C14,openai/gpt-oss-20b,1,0,0,0,correct
+gpt-oss-20b alone,C15,openai/gpt-oss-20b,1,168680,168680,168680,correct
+gpt-oss-20b alone,C16,openai/gpt-oss-20b,1,376740,376740,376740,correct
+gpt-oss-20b alone,C17,openai/gpt-oss-20b,1,258180,258180,258180,correct
+gpt-oss-20b alone,C18,openai/gpt-oss-20b,1,62480,62480,62480,correct
+gpt-oss-20b alone,C19,openai/gpt-oss-20b,1,1990,1990,1990,correct
+gpt-oss-20b alone,C20,openai/gpt-oss-20b,1,1106090,1106090,1106090,correct
+gpt-oss-120b alone,C01,openai/gpt-oss-120b,1,792800,792800,792800,correct
+gpt-oss-120b alone,C02,openai/gpt-oss-120b,1,590320,590320,590320,correct
+gpt-oss-120b alone,C03,openai/gpt-oss-120b,1,936350,936350,936350,correct
+gpt-oss-120b alone,C04,openai/gpt-oss-120b,1,2826250,2826250,2826250,correct
+gpt-oss-120b alone,C05,openai/gpt-oss-120b,1,38480,38480,38480,correct
+gpt-oss-120b alone,C06,openai/gpt-oss-120b,1,0,0,0,correct
+gpt-oss-120b alone,C07,openai/gpt-oss-120b,1,13970,13970,13970,correct
+gpt-oss-120b alone,C08,openai/gpt-oss-120b,1,605580,605580,605580,correct
+gpt-oss-120b alone,C09,openai/gpt-oss-120b,1,487980,487980,487980,correct
+gpt-oss-120b alone,C10,openai/gpt-oss-120b,1,558980,558980,558980,correct
+gpt-oss-120b alone,C11,openai/gpt-oss-120b,1,446690,446690,446690,correct
+gpt-oss-120b alone,C12,openai/gpt-oss-120b,1,1666490,1666490,1666490,correct
+gpt-oss-120b alone,C13,openai/gpt-oss-120b,1,107740,107740,107740,correct
+gpt-oss-120b alone,C14,openai/gpt-oss-120b,1,0,0,0,correct
+gpt-oss-120b alone,C15,openai/gpt-oss-120b,1,168680,168680,168680,correct
+gpt-oss-120b alone,C16,openai/gpt-oss-120b,1,376740,376740,376740,correct
+gpt-oss-120b alone,C17,openai/gpt-oss-120b,1,258180,258180,258180,correct
+gpt-oss-120b alone,C18,openai/gpt-oss-120b,1,62480,62480,62480,correct
+gpt-oss-120b alone,C19,openai/gpt-oss-120b,1,0,0,1990,incorrect
+gpt-oss-120b alone,C20,openai/gpt-oss-120b,1,1106090,1106090,1106090,correct
+day model alone,C01,inclusionai/ling-3.0-flash-sante:free,1,792800,792800,792800,correct
+day model alone,C02,inclusionai/ling-3.0-flash-sante:free,1,590320,590320,590320,correct
+day model alone,C03,inclusionai/ling-3.0-flash-sante:free,1,936350,936350,936350,correct
+day model alone,C04,inclusionai/ling-3.0-flash-sante:free,1,2826250,2826250,2826250,correct
+day model alone,C05,inclusionai/ling-3.0-flash-sante:free,1,38480,38480,38480,correct
+day model alone,C06,inclusionai/ling-3.0-flash-sante:free,1,0,0,0,correct
+day model alone,C07,inclusionai/ling-3.0-flash-sante:free,1,13970,13970,13970,correct
+day model alone,C08,inclusionai/ling-3.0-flash-sante:free,1,605580,605580,605580,correct
+day model alone,C09,inclusionai/ling-3.0-flash-sante:free,1,487980,487980,487980,correct
+day model alone,C10,inclusionai/ling-3.0-flash-sante:free,1,558980,558980,558980,correct
+day model alone,C11,inclusionai/ling-3.0-flash-sante:free,1,446690,446690,446690,correct
+day model alone,C12,inclusionai/ling-3.0-flash-sante:free,1,1666490,1666490,1666490,correct
+day model alone,C13,inclusionai/ling-3.0-flash-sante:free,1,107740,107740,107740,correct
+day model alone,C14,inclusionai/ling-3.0-flash-sante:free,1,0,0,0,correct
+day model alone,C15,inclusionai/ling-3.0-flash-sante:free,1,168680,168680,168680,correct
+day model alone,C16,inclusionai/ling-3.0-flash-sante:free,1,376740,376740,376740,correct
+day model alone,C17,inclusionai/ling-3.0-flash-sante:free,1,258180,258180,258180,correct
+day model alone,C18,inclusionai/ling-3.0-flash-sante:free,1,25290,25290,62480,incorrect
+day model alone,C19,inclusionai/ling-3.0-flash-sante:free,1,0,0,1990,incorrect
+day model alone,C20,inclusionai/ling-3.0-flash-sante:free,1,1106090,1106090,1106090,correct
+2-of-3 quorum of TD 2,C01,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,792800|792800|792800,792800,792800,correct
+2-of-3 quorum of TD 2,C02,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,590320|none|590320,590320,590320,correct
+2-of-3 quorum of TD 2,C03,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,936350|936350|936350,936350,936350,correct
+2-of-3 quorum of TD 2,C04,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,2826250|2826250|2826250,2826250,2826250,correct
+2-of-3 quorum of TD 2,C05,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,38480|38480|38480,38480,38480,correct
+2-of-3 quorum of TD 2,C06,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,0|0|0,0,0,correct
+2-of-3 quorum of TD 2,C07,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,13970|13970|13970,13970,13970,correct
+2-of-3 quorum of TD 2,C08,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,605580|0|605580,605580,605580,correct
+2-of-3 quorum of TD 2,C09,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,487980|0|0,0,487980,incorrect
+2-of-3 quorum of TD 2,C10,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,558980|119410|119410,119410,558980,incorrect
+2-of-3 quorum of TD 2,C11,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,446690|0|446690,446690,446690,correct
+2-of-3 quorum of TD 2,C12,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,1666490|1666490|1666490,1666490,1666490,correct
+2-of-3 quorum of TD 2,C13,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,107740|107740|107740,107740,107740,correct
+2-of-3 quorum of TD 2,C14,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,0|0|0,0,0,correct
+2-of-3 quorum of TD 2,C15,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,168680|168680|0,168680,168680,correct
+2-of-3 quorum of TD 2,C16,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,376740|376740|367050,376740,376740,correct
+2-of-3 quorum of TD 2,C17,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,258180|371990|248490,,258180,no_answer
+2-of-3 quorum of TD 2,C18,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,62480|62480|62480,62480,62480,correct
+2-of-3 quorum of TD 2,C19,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,0|71640|83580,,1990,no_answer
+2-of-3 quorum of TD 2,C20,openai/gpt-oss-120b|cohere/north-mini-code:free|qwen/qwen3.8-27b,2,1106090|1106090|1106090,1106090,1106090,correct
+2-of-3 quorum of the day,C01,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,792800|792800|792800,792800,792800,correct
+2-of-3 quorum of the day,C02,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,590320|0|590320,590320,590320,correct
+2-of-3 quorum of the day,C03,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,936350|936350|936350,936350,936350,correct
+2-of-3 quorum of the day,C04,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,2826250|2826250|2826250,2826250,2826250,correct
+2-of-3 quorum of the day,C05,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,38480|38480|38480,38480,38480,correct
+2-of-3 quorum of the day,C06,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,0|0|0,0,0,correct
+2-of-3 quorum of the day,C07,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,13970|13970|13970,13970,13970,correct
+2-of-3 quorum of the day,C08,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,605580|388500|605580,605580,605580,correct
+2-of-3 quorum of the day,C09,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,487980|487980|487980,487980,487980,correct
+2-of-3 quorum of the day,C10,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,558980|558980|558980,558980,558980,correct
+2-of-3 quorum of the day,C11,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,446690|446690|446690,446690,446690,correct
+2-of-3 quorum of the day,C12,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,1666490|1666490|1666490,1666490,1666490,correct
+2-of-3 quorum of the day,C13,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,107740|107740|107740,107740,107740,correct
+2-of-3 quorum of the day,C14,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,0|0|0,0,0,correct
+2-of-3 quorum of the day,C15,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,168680|168680|168680,168680,168680,correct
+2-of-3 quorum of the day,C16,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,376740|376740|376740,376740,376740,correct
+2-of-3 quorum of the day,C17,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,258180|258180|258180,258180,258180,correct
+2-of-3 quorum of the day,C18,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,62480|62480|25290,62480,62480,correct
+2-of-3 quorum of the day,C19,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,0|1990|0,0,1990,incorrect
+2-of-3 quorum of the day,C20,openai/gpt-oss-120b|openai/gpt-oss-20b|inclusionai/ling-3.0-flash-sante:free,2,1106090|1106090|1106090,1106090,1106090,correct
+2-of-3 quorum fully priced,C01,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,792800|792800|792800,792800,792800,correct
+2-of-3 quorum fully priced,C02,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,590320|0|590320,590320,590320,correct
+2-of-3 quorum fully priced,C03,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,936350|936350|936350,936350,936350,correct
+2-of-3 quorum fully priced,C04,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,2826250|2826250|2826250,2826250,2826250,correct
+2-of-3 quorum fully priced,C05,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,38480|38480|38480,38480,38480,correct
+2-of-3 quorum fully priced,C06,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,0|0|0,0,0,correct
+2-of-3 quorum fully priced,C07,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,13970|13970|13970,13970,13970,correct
+2-of-3 quorum fully priced,C08,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,605580|388500|605580,605580,605580,correct
+2-of-3 quorum fully priced,C09,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,487980|487980|0,487980,487980,correct
+2-of-3 quorum fully priced,C10,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,558980|558980|119410,558980,558980,correct
+2-of-3 quorum fully priced,C11,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,446690|446690|446690,446690,446690,correct
+2-of-3 quorum fully priced,C12,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,1666490|1666490|1666490,1666490,1666490,correct
+2-of-3 quorum fully priced,C13,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,107740|107740|107740,107740,107740,correct
+2-of-3 quorum fully priced,C14,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,0|0|0,0,0,correct
+2-of-3 quorum fully priced,C15,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,168680|168680|0,168680,168680,correct
+2-of-3 quorum fully priced,C16,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,376740|376740|367050,376740,376740,correct
+2-of-3 quorum fully priced,C17,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,258180|258180|248490,258180,258180,correct
+2-of-3 quorum fully priced,C18,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,62480|62480|62480,62480,62480,correct
+2-of-3 quorum fully priced,C19,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,0|1990|83580,,1990,no_answer
+2-of-3 quorum fully priced,C20,openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.8-27b,2,1106090|1106090|1106090,1106090,1106090,correct
+routing rule of TD 2,C01,cohere/north-mini-code:free,1,792800,792800,792800,correct
+routing rule of TD 2,C02,openai/gpt-oss-120b,1,590320,590320,590320,correct
+routing rule of TD 2,C03,cohere/north-mini-code:free,1,936350,936350,936350,correct
+routing rule of TD 2,C04,cohere/north-mini-code:free,1,2826250,2826250,2826250,correct
+routing rule of TD 2,C05,cohere/north-mini-code:free,1,38480,38480,38480,correct
+routing rule of TD 2,C06,cohere/north-mini-code:free,1,0,0,0,correct
+routing rule of TD 2,C07,cohere/north-mini-code:free,1,13970,13970,13970,correct
+routing rule of TD 2,C08,openai/gpt-oss-120b,1,605580,605580,605580,correct
+routing rule of TD 2,C09,openai/gpt-oss-120b,1,487980,487980,487980,correct
+routing rule of TD 2,C10,openai/gpt-oss-20b,1,558980,558980,558980,correct
+routing rule of TD 2,C11,openai/gpt-oss-120b,1,446690,446690,446690,correct
+routing rule of TD 2,C12,cohere/north-mini-code:free,1,1666490,1666490,1666490,correct
+routing rule of TD 2,C13,cohere/north-mini-code:free,1,107740,107740,107740,correct
+routing rule of TD 2,C14,cohere/north-mini-code:free,1,0,0,0,correct
+routing rule of TD 2,C15,openai/gpt-oss-20b,1,168680,168680,168680,correct
+routing rule of TD 2,C16,openai/gpt-oss-20b,1,376740,376740,376740,correct
+routing rule of TD 2,C17,openai/gpt-oss-20b,1,258180,258180,258180,correct
+routing rule of TD 2,C18,openai/gpt-oss-20b,1,62480,62480,62480,correct
+routing rule of TD 2,C19,openai/gpt-oss-20b,1,1990,1990,1990,correct
+routing rule of TD 2,C20,cohere/north-mini-code:free,1,1106090,1106090,1106090,correct
