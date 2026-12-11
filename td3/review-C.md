@@ -1,9 +1,9 @@
 # Review of Pair A (costs), by Pair C
 
-**Reviewers:** NAME 1, NAME 2 (Pair C)
+**Reviewers:** Cyriaque DE VAUMAS and Kristen GRU (Pair C)
 
 ## What we recomputed
-1. One call: question C19, model `openai/gpt-oss-120b` (Groq), from `traces-td1.csv`
+1. One call: question C19, model `openai/gpt-oss-120b` (Groq), from `td1/traces-td1.csv`
    (cell `groq:openai/gpt-oss-120b:C19`): 662 input tokens, 417 output tokens.
    Prices from `td3/day-prices.csv`: 0.33 / 0.71 USD per million tokens, dated 2026-12-02.
    (662 × 0.33 + 417 × 0.71) / 1,000,000 = **0.00051453 USD**.

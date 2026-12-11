@@ -27,4 +27,4 @@ The cost commands regenerate their CSV tables and evidence, preserving existing 
 
 TD2 reviews `review-1.md` and `review-2.md` for each pair were not found in the merged source and have not been fabricated. The TD3 modified-case outcomes and decision are in [td3/modified-case.md](td3/modified-case.md).
 
-Pair C's TD3 cost review is present; its reviewer names remain placeholders.
+Pair C's TD3 cost review is present, by Cyriaque DE VAUMAS and Kristen GRU.

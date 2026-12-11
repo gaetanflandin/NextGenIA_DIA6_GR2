@@ -108,9 +108,7 @@ No new calls or actual consumption are implied by this simulation.
 - [Pair B reviews Pair C's statistical analysis](review-B.md).
 - [Pair C reviews Pair A's costs](review-C.md): the C19 120B call and
   20-call total agree with the recorded traces, prices and cost evidence.
-  The review's reviewer names are still placeholders. Its reference to
-  `traces-td1.csv` predates the reorganization; the file is now
-  [td1/traces-td1.csv](../td1/traces-td1.csv).
+  Reviewers: Cyriaque DE VAUMAS and Kristen GRU.
 
 The Pair C review covers the original 120B cost example. The modified-case
 outcomes and decision are in [modified-case.md](modified-case.md); rebuild them
