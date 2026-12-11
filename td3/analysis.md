@@ -140,7 +140,9 @@ Pair B's selected configuration is the fully priced 2-of-3 quorum (configuration
 [0\%,16.11\%]
 \]
 
-Using the upper bound as a conservative scenario, the error contribution is approximately \(0.1611\times E\). At the assumed error cost of 200 USD, that is approximately 32.22 USD per question. Adding the observed abstention cost (1 out of 20, or 0.10 USD per question) and call cost (0.001653 USD per question) gives a conservative total of approximately 32.32 USD per question. This exceeds the 10.000385 USD observed total for configuration 2, so the recommendation for configuration 7 is not robust to this upper-bound scenario. The interval reflects uncertainty from the small sample; it does not change the observed result.
+Using the upper bound as a conservative scenario, with the bound rounded to 16.1%, the error contribution is \(0.161\times E\). At the assumed error cost of 200 USD, that is 32.20 USD per question. Adding the observed abstention cost (1 out of 20, or 0.10 USD per question) and call cost (0.001653 USD per question) gives 32.30 USD per question.
+
+This exceeds the 10.00 USD observed for configuration 2, but that compares an upper bound with an observed value. At its own upper bound (1 wrong answer out of 20: 23.6%), configuration 2 costs \(0.236\times200+0.000385=47.20\) USD per question. The recommendation therefore holds when both configurations are read at their upper bounds. The two intervals overlap: twenty questions do not prove that the quorum is better in general. These figures are recomputed by `python td3/slide3_figures.py`.
 
 ## 3. Limitations
 
@@ -185,6 +187,6 @@ The final recommendation must therefore consider:
 - The cost of an abstention.
 - The uncertainty of the observed error frequency.
 
-For the selected comparison, the tipping point is approximately 2.03 USD per incorrect answer. At the assumed error cost of 200 USD, configuration 7 has the lower observed total; however, its Wilson upper-bound scenario is more expensive than configuration 2. The recommendation should therefore be treated as uncertain given the sample of twenty questions.
+For the selected comparison, the tipping point is approximately 2.03 USD per incorrect answer. At the assumed error cost of 200 USD, configuration 7 has the lower observed total; it also has the lower total when both are read at their Wilson upper bounds (32.30 USD against 47.20 USD per question). The two intervals overlap, so this result remains uncertain given the sample of twenty questions.
 
 These results should be interpreted only within the limits of the twenty-question experiment.
