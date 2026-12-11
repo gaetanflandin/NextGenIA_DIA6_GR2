@@ -14,7 +14,7 @@ import sys
 
 def main():
     kit = Path(__file__).resolve().parent
-    data = kit / "data"
+    data = kit.parent / "data"
     manifest = json.loads((data / "manifest.json").read_text(encoding="utf-8"))
     expected = {"boutique.sqlite": manifest["sqlite_file_sha256"], **manifest["csv_sha256"]}
     results = []

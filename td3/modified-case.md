@@ -1,4 +1,4 @@
-﻿# Modified case — Pair A cost calculations (C2)
+# Modified case — Pair A cost calculations (C2)
 
 The 120B withdrawal is a simulation specified by `td3/modified-case-en.md`: each attempted 120B call is a 404 with no counter, no answer and zero cost. No API calls were made. Reproduce from the repository root with `python td3/compute_costs.py --modified`. Results and per-attempt evidence are in `modified-case-table.csv` and `cost-evidence-modified.csv`; routing is in `routing-decisions-modified.csv`. The original table and day traces are unchanged.
 
@@ -24,6 +24,6 @@ Compared with `configuration-comparison-en.csv`:
 - **2-of-3 quorum fully priced:** 20 of 60 calls fail; usage falls 60 to 40 and coverage changes 60/60 to 40/40. The full equivalent falls from 0.03306775 to 0.02537078 USD, a decrease of 0.00769697. The 20B and Qwen members must agree for an answer.
 - **TD2 routing:** C02, C08, C09 and C11 each retain one refused attempt; the router removes both 120B routes and abstains because no remaining resource meets difficulty 3. No fallback call occurs. Attempts remain 20; failures rise 0 to 4, usage falls 20 to 16, coverage changes 10/20 to 6/16 and the known subtotal falls from 0.00328110 to 0.00150682 USD, a decrease of 0.00177428. Full equivalent remains N/A due to Cohere. The other ten Cohere and six 20B calls are unchanged.
 
-Both quorum panels retain n=3 and k=2, with 120B present but unable to vote. The routing scenario is the existing internal-dashboard, non-high-impact scenario in `compute_costs.py`; `atelier-routage.py` supplies the availability and capability rule. Refusals are simulated assignment assumptions, not observed HTTP responses.
+Both quorum panels retain n=3 and k=2, with 120B present but unable to vote. The routing scenario is the existing internal-dashboard, non-high-impact scenario in `compute_costs.py`; `td2/C-routing/atelier-routage.py` supplies the availability and capability rule. Refusals are simulated assignment assumptions, not observed HTTP responses.
 
 Pair B's correct, incorrect and abstention columns are reserved and remain blank. The full assignment's answer-count checks, decision costs, recommendation, and comparison with the original recommendation require Pair B's outcomes and the agreed error and abstention costs; they are not yet completed here. Actual Groq account spending also remains unverified.

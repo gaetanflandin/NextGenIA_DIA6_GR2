@@ -49,7 +49,7 @@ def label(key):
     return ":".join(key)
 
 def load_router():
-    spec = importlib.util.spec_from_file_location("td2_routing", ROOT / "atelier-routage.py")
+    spec = importlib.util.spec_from_file_location("td2_routing", ROOT / "td2" / "C-routing" / "atelier-routage.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -60,7 +60,7 @@ def main():
     parser.add_argument("--outcomes", action="store_true", help="independent outcome check; Pair B must validate with its own vote")
     args = parser.parse_args()
     traces = {}
-    for rel in ("traces-td1.csv", "td3/traces-day-model.csv"):
+    for rel in ("td1/traces-td1.csv", "td3/traces-day-model.csv"):
         for r in read(ROOT / rel):
             key = (r["provider"], r["model_requested"])
             ident = (key, r["case_id"])
@@ -70,7 +70,7 @@ def main():
             r["_file"] = rel
             traces[ident] = r
     prices = {(r["provider"], r["model_id"]): r for r in read(TD / "day-prices.csv")}
-    references = {r["case_id"]: int(r["revenue_cents"]) for r in read(ROOT / "reference-td1.csv")}
+    references = {r["case_id"]: int(r["revenue_cents"]) for r in read(ROOT / "td1" / "reference-td1.csv")}
     assert set(references) == set(CASES)
     # Historical account/route verification only: a current-plan screenshot or
     # retrospective group confirmation alone does not verify the TD1 plan.

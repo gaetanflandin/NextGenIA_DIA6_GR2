@@ -1,9 +1,29 @@
-# NextGenIA - DIA6 GR2
+# Next-Generation AI ? DIA6 GR2
 
-Gaëtan FLANDIN
-Kristen GRU
-Lisandru ZUCCARELLI
-Héla MOUAKHAR
-Joe VASEEKARAN
-Thierno DIALLO
-Cyriaque DE VAUMAS
+The repository preserves the group's three assignments and their offline evidence. Monetary amounts are USD excluding tax; API-equivalent estimates are distinct from actual spend.
+
+- [TD1: models, SQL and traces](td1/README.md) and [TD1 report](reports/td1.md)
+- [TD2: quorum, consensus and routing](td2/README.md) and [TD2 report](reports/td2.md)
+- [TD3: cost and decisions](td3/README.md) and [TD3 report](reports/td3.md)
+- [TD3 cross-reviews](td3/README.md#cross-reviews), including [Pair C's cost review](td3/review-C.md)
+- [Shared shop data](data/)
+
+## Offline reproduction
+
+Use Python 3.10+ from the repository root; the scripts below use the standard library and require no credentials or model calls:
+
+```sh
+python td1/verify-data.py
+python -B -m unittest discover -s td2/A-quorum -p test_vote_td2.py -v
+python td2/A-quorum/atelier-vote.py --traces td1/traces-td1.csv --case C10
+python td2/C-routing/atelier-routage.py
+python td3/compute_costs.py
+python td3/compute_costs.py --modified
+python td3/outcomes.py
+```
+
+The cost commands regenerate their CSV tables and evidence, preserving existing outcome columns when panel and threshold match. The outcomes command rewrites Pair B's three original-case output files; save other contributions before running it. It has no modified-case mode. The notebook files are intended to run with `td1/` as their working directory and require their own optional notebook dependencies. The access checker and live `--run` mode can contact providers and are not part of offline reproduction.
+
+TD2 reviews `review-1.md` and `review-2.md` for each pair were not found in the merged source and have not been fabricated. The TD3 modified-case outcome review and decision remain outstanding where not otherwise documented.
+
+Pair C's TD3 cost review is present; its reviewer names remain placeholders.

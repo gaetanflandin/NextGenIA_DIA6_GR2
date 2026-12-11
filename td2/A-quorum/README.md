@@ -1,3 +1,5 @@
+> English navigation: [TD2 overview](../README.md). Run commands below from the repository root. The required review-1.md and review-2.md were not found.
+
 # TD2 — Pair A · Vote k-of-n
 
 Le script rejoue les décisions sur les vingt questions du TD1 avec Python 3 et sa bibliothèque standard. Les deux CSV communs doivent être présents à la racine du dépôt. Depuis cette racine, ces commandes affichent l’aide, produisent le CSV et vérifient que le résultat correspond au fichier livré.
@@ -14,7 +16,7 @@ Pour lancer les tests du contrat, du rejeu et de l’interface en ligne de comma
 python3.13 -B -m unittest discover -s td2/A-quorum -p test_vote_td2.py -v
 ```
 
-Le fichier [comparaison-votes.csv](comparaison-votes.csv) conserve les résultats du rejeu. Les entrées sont les [traces du TD1](../../traces-td1.csv) et la [référence indépendante](../../reference-td1.csv). Le fichier de traces contient 100 enregistrements de données répartis sur 774 lignes physiques, en-tête compris, car le champ SQL contient des retours à la ligne. Les [prompts documentés au TD1](../../contributions/hela/model-D/prompts-en.md) restent disponibles dans la contribution d’origine.
+Le fichier [comparaison-votes.csv](comparaison-votes.csv) conserve les résultats du rejeu. Les entrées sont les [traces du TD1](../../td1/traces-td1.csv) et la [référence indépendante](../../td1/reference-td1.csv). Le fichier de traces contient 100 enregistrements de données répartis sur 774 lignes physiques, en-tête compris, car le champ SQL contient des retours à la ligne. Les [prompts documentés au TD1](../../td1/skeleton-multi-llm-en.py) restent disponibles dans la contribution d’origine.
 
 ## Protocole
 
@@ -56,4 +58,4 @@ Les résultats décrivent un lot historique de 20 questions. La comparaison fait
 
 ## Sources et revue
 
-Le contrat de la méthode est documenté dans le [squelette officiel local](../../contributions/hela/model-D/official/skeleton-multi-llm-en.py#L603). L’énoncé TD2, le script atelier-vote.py, le barème et les modalités de remise en ligne étaient inaccessibles. L’intégration directe à l’atelier et les attendus propres à Pair A restent à vérifier. Les comptes rendus de revue pourront être ajoutés après les séances correspondantes.
+Le contrat de la méthode est documenté dans le [squelette officiel local](../../td1/skeleton-multi-llm-en.py#L603). L’énoncé TD2, le script atelier-vote.py, le barème et les modalités de remise en ligne étaient inaccessibles. L’intégration directe à l’atelier et les attendus propres à Pair A restent à vérifier. Les comptes rendus de revue pourront être ajoutés après les séances correspondantes.

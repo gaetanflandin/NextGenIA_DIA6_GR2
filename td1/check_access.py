@@ -34,7 +34,7 @@ HERE = Path(__file__).resolve().parent
 CONFIG = HERE / "modeles-autorises.json"
 DATABASE_NAME = "boutique.sqlite"
 DATABASE_CANDIDATES = (
-    HERE / "data" / DATABASE_NAME,                                             # student kit
+    HERE.parent / "data" / DATABASE_NAME,                                             # student kit
     HERE.parent / "prototype-orchestrateur" / "data" / "seed-20260925" / DATABASE_NAME,  # repository layout
 )
 CSV_NAMES = ("product.csv", "customers.csv", "orders.csv")

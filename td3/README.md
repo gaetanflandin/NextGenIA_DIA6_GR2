@@ -7,7 +7,7 @@ python td3/compute_costs.py
 ```
 
 Python standard library only. No API requests, no API key, no TensorFlow.
-Inputs: `traces-td1.csv`, `reference-td1.csv`, `atelier-routage.py`,
+Inputs: `td1/traces-td1.csv`, `td1/reference-td1.csv`, `td2/C-routing/atelier-routage.py`,
 `td3/traces-day-model.csv`, and `td3/day-prices.csv`.
 The original four day files are kept unchanged in `td3/`.
 
@@ -27,7 +27,7 @@ Do not overwrite Pair B's work without agreement.
 
 ## One call calculated by hand
 
-Trace: `traces-td1.csv`, cell `groq:openai/gpt-oss-120b:C01`,
+Trace: `td1/traces-td1.csv`, cell `groq:openai/gpt-oss-120b:C01`,
 21 October 2026, HTTP 200, one real attempt.
 
 Question C01: revenue excluding VAT in euro cents for orders from
@@ -65,7 +65,7 @@ The native cost field is empty; it is not evidence of zero actual spend.
   plan at $0; the screenshot itself shows neither a date nor account identity,
   and cannot establish the plan or route used on 21 October. The date comes
   from the supplied filename and context, not a visible timestamp.
-- `methode-cout-en.md`, steps 1 and 2, requires a dated check of the plan and
+- `td1/methode-cout-en.md`, steps 1 and 2, requires a dated check of the plan and
   route actually used; if the plan cannot be verified, spend is N/A. The group
   attestation and current screenshot do not document a dated historical
   account/route check. Thus historical Groq spend remains N/A, including for
@@ -78,9 +78,9 @@ The native cost field is empty; it is not evidence of zero actual spend.
   the reviewer must verify it before running. A current screenshot or the
   retrospective attestation alone does not meet that standard. Never include
   credentials.
-- Routing: `atelier-routage.py` is imported and its `choose()` function called
-  on the 20 cases. Family membership comes from `taux-familles-td2.csv` and
-  `reports/td2/C-routing/rapport_routage.md`, section 3.2. Assumed scenario:
+- Routing: `td2/C-routing/atelier-routage.py` is imported and its `choose()` function called
+  on the 20 cases. Family membership comes from `td2/C-routing/taux-familles-td2.csv` and
+  `td2/C-routing/rapport_routage.md`, section 3.2. Assumed scenario:
   all routes initially available, internal dashboard, high_impact=False,
   120-minute deadline, can_wait=True, USD 0.30 budget. It makes 10 Cohere,
   6 GPT-OSS-20B and 4 GPT-OSS-120B calls. Read-only and deterministic checks
@@ -101,6 +101,19 @@ Both 120B routes are removed from the fallback pool. The four level-3
 routing cases then abstain. Outcome columns remain Pair B's responsibility
 (the independent check is available by adding `--outcomes`).
 No new calls or actual consumption are implied by this simulation.
+
+## Cross-reviews
+
+- [Pair A reviews Pair B's original-case decision](review-A.md).
+- [Pair B reviews Pair C's statistical analysis](review-B.md).
+- [Pair C reviews Pair A's costs](review-C.md): the C19 120B call and
+  20-call total agree with the recorded traces, prices and cost evidence.
+  The review's reviewer names are still placeholders. Its reference to
+  `traces-td1.csv` predates the reorganization; the file is now
+  [td1/traces-td1.csv](../td1/traces-td1.csv).
+
+The Pair C review covers the original 120B cost example, not modified-case
+outcomes or the final modified-case decision, which remain outstanding.
 
 ## Course references
 

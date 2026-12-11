@@ -9,7 +9,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 
-DATA = Path(__file__).resolve().parents[2]
+DATA = Path(__file__).resolve().parents[2] / "td1"
 TIMEOUT_MS = 10_000
 PANEL_3 = (
     ("groq", "openai/gpt-oss-120b"),

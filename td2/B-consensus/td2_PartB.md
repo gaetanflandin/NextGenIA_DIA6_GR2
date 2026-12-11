@@ -75,7 +75,7 @@ Both statements were executed against a temporary in-memory SQLite table contain
 
 **Source and nature:** historical September 2026 pilot example supplied for this analysis; it is not claimed to be a shared-wrong case in the current 100-row `traces-td1.csv`. The question asks for all order revenue excluding VAT from customers exactly 25 years old on **2026-12-01**. The two distinct historical models, Groq `openai/gpt-oss-20b` (M1) and OpenRouter `cohere/north-mini-code:free` (M2), both execute successfully and return **0 cents** on `data/boutique.sqlite`.
 
-The independent C11 value in [`reference-td1.csv`](../reference-td1.csv) is **446,690 cents**. Its age predicate is `birth_date > '2000-12-01' AND birth_date <= '2001-12-01'`. The supplied reference query was also executed on the database and returned 446,690.
+The independent C11 value in [`reference-td1.csv`](../../td1/reference-td1.csv) is **446,690 cents**. Its age predicate is `birth_date > '2000-12-01' AND birth_date <= '2001-12-01'`. The supplied reference query was also executed on the database and returned 446,690.
 
 ### Historical model queries and faulty windows
 

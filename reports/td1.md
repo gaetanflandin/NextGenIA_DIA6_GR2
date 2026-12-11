@@ -1,4 +1,4 @@
-﻿# Rapport TD1 — SQL généré par cinq modèles
+# Rapport TD1 — SQL généré par cinq modèles
 
 Date : 21 octobre 2026. Dépôt : https://github.com/gaetanflandin/NextGenIA_DIA6_GR2
 
@@ -6,13 +6,13 @@ Date : 21 octobre 2026. Dépôt : https://github.com/gaetanflandin/NextGenIA_DIA
 
 Nous avons préparé vingt références SQL, exécuté les vingt questions auprès de chacun des cinq modèles requis, puis consolidé les traces et les synthèses. Le lot contient 100 tentatives réelles : 60 Groq et 40 OpenRouter. Il ne contient ni rejeu ni simulation. Aucun nouvel appel aux modèles n'a été nécessaire pour construire les synthèses.
 
-- [Références exécutées et montants](../reference-td1.csv) : vingt questions, une requête et une valeur par question.
-- [Questions et requêtes SQL](../questions-td1.sql).
-- [Traces consolidées](../traces-td1.csv) : une ligne par tentative, avec les mesures absentes laissées vides.
-- [Comparaison longue](../model-question-comparison-en.csv) : 100 résultats finaux, explications et liens logiques vers les traces brutes par fichier et `cell_id`.
-- [Synthèse des cinq modèles](../five-model-summary-en.csv) : résultats par famille, indices, tarifs, sources et limites.
-- [Notebook de contrôle et de présentation](../comparaison.ipynb) : contrôle SQL/CSV, comparaison du modèle E et vues de synthèse préparées pour la plénière.
-- [Squelette et prompts utilisés](../skeleton-multi-llm-en.py) : `SYSTEM_PROMPT`, `USER_PROMPT_TEMPLATE` et `build_prompt` ; [configuration des modèles](../modeles-autorises.json).
+- [Références exécutées et montants](../td1/reference-td1.csv) : vingt questions, une requête et une valeur par question.
+- [Questions et requêtes SQL](../td1/questions-td1.sql).
+- [Traces consolidées](../td1/traces-td1.csv) : une ligne par tentative, avec les mesures absentes laissées vides.
+- [Comparaison longue](../td1/model-question-comparison-en.csv) : 100 résultats finaux, explications et liens logiques vers les traces brutes par fichier et `cell_id`.
+- [Synthèse des cinq modèles](../td1/five-model-summary-en.csv) : résultats par famille, indices, tarifs, sources et limites.
+- [Notebook de contrôle et de présentation](../td1/comparaison.ipynb) : contrôle SQL/CSV, comparaison du modèle E et vues de synthèse préparées pour la plénière.
+- [Squelette et prompts utilisés](../td1/skeleton-multi-llm-en.py) : `SYSTEM_PROMPT`, `USER_PROMPT_TEMPLATE` et `build_prompt` ; [configuration des modèles](../td1/modeles-autorises.json).
 
 ## Références et conventions
 
@@ -39,13 +39,13 @@ Les familles sont exclusives et suivent les types de `questions-td1.json` : six 
 
 ## Causes observées et preuves
 
-Les explications détaillées figurent dans les lignes de [model-question-comparison-en.csv](../model-question-comparison-en.csv), sans ajouter de troisième tableau d'erreurs obligatoire.
+Les explications détaillées figurent dans les lignes de [model-question-comparison-en.csv](../td1/model-question-comparison-en.csv), sans ajouter de troisième tableau d'erreurs obligatoire.
 
-- A/C19 : le SQL teste `birth_date = date('2026-09-25', '-25 years')`. Il ne sélectionne que les anniversaires du jour au lieu de tous les clients de 25 ans ; résultat 0 contre référence 1990. Preuve : [state-A.jsonl](../state-A.jsonl), `groq:openai/gpt-oss-120b:C19`.
-- B/C02 : les bornes de naissance sont en 2025–2026, au lieu de sélectionner des clients ayant 25 ans en 2026. Preuve : [state-B.jsonl](../state-B.jsonl), `groq:openai/gpt-oss-20b:C02`.
-- C/C02 : un alias `AS age` est inséré dans `WHERE`, ce qui produit une erreur de syntaxe SQLite. Preuve : [state-C.jsonl](../state-C.jsonl), `openrouter:cohere/north-mini-code:free:C02`.
-- D/C15 : le mois-jour de naissance doit être à la fois inférieur ou égal et strictement supérieur au 25 septembre ; le filtre est contradictoire. Preuve : [state-D.jsonl](../state-D.jsonl), `groq:qwen/qwen3.8-27b:C15`.
-- E/C10 : hors 29 février, absent des données, le filtre exige que le mois-jour de commande soit à la fois supérieur ou égal et strictement inférieur au même anniversaire. Preuve : [state-E.jsonl](../state-E.jsonl), `openrouter:dots-studio/dots-3-note-preview:free:C10`.
+- A/C19 : le SQL teste `birth_date = date('2026-09-25', '-25 years')`. Il ne sélectionne que les anniversaires du jour au lieu de tous les clients de 25 ans ; résultat 0 contre référence 1990. Preuve : [state-A.jsonl](../td1/state-A.jsonl), `groq:openai/gpt-oss-120b:C19`.
+- B/C02 : les bornes de naissance sont en 2025–2026, au lieu de sélectionner des clients ayant 25 ans en 2026. Preuve : [state-B.jsonl](../td1/state-B.jsonl), `groq:openai/gpt-oss-20b:C02`.
+- C/C02 : un alias `AS age` est inséré dans `WHERE`, ce qui produit une erreur de syntaxe SQLite. Preuve : [state-C.jsonl](../td1/state-C.jsonl), `openrouter:cohere/north-mini-code:free:C02`.
+- D/C15 : le mois-jour de naissance doit être à la fois inférieur ou égal et strictement supérieur au 25 septembre ; le filtre est contradictoire. Preuve : [state-D.jsonl](../td1/state-D.jsonl), `groq:qwen/qwen3.8-27b:C15`.
+- E/C10 : hors 29 février, absent des données, le filtre exige que le mois-jour de commande soit à la fois supérieur ou égal et strictement inférieur au même anniversaire. Preuve : [state-E.jsonl](../td1/state-E.jsonl), `openrouter:dots-studio/dots-3-note-preview:free:C10`.
 
 Questions manquées par la majorité : C19 (4/5), C08, C09, C10 et C17 (3/5 chacune). C19 inclut un SQL invalide ; les autres erreurs de majorité sont des montants incorrects. Ces questions et leurs conventions d'âge seront reprises au TD2.
 
@@ -55,7 +55,7 @@ Deux modèles s'accordent sur une même valeur fausse pour C08 (0), C09 (0) et C
 
 L'empreinte est le SHA-256 du message système, d'un saut de ligne et du message utilisateur, encodés en UTF-8. Le message utilisateur inclut le schéma, les conventions et la question. Les empreintes ont été vérifiées : pour chaque question, les cinq modèles partagent la même empreinte et la même référence. Cette égalité n'est pas une garantie de justesse des réponses.
 
-Les cinq CSV sources et les cinq JSONL sont conservés : [A CSV](../traces-A.csv), [A JSONL](../state-A.jsonl), [B CSV](../traces-B.csv), [B JSONL](../state-B.jsonl), [C CSV](../traces-C.csv), [C JSONL](../state-C.jsonl), [D CSV](../traces-D.csv), [D JSONL](../state-D.jsonl), [E CSV](../traces_E.CSV), [E JSONL](../state-E.jsonl). Le CSV B est abrégé ; la consolidation utilise son JSONL complet, sans inventer les champs absents. Les autres différences de retours à la ligne SQL entre CSV et JSONL n'affectent pas les montants.
+Les cinq CSV sources et les cinq JSONL sont conservés : [A CSV](../td1/traces-A.csv), [A JSONL](../td1/state-A.jsonl), [B CSV](../td1/traces-B.csv), [B JSONL](../td1/state-B.jsonl), [C CSV](../td1/traces-C.csv), [C JSONL](../td1/state-C.jsonl), [D CSV](../td1/traces-D.csv), [D JSONL](../td1/state-D.jsonl), [E CSV](../td1/traces_E.CSV), [E JSONL](../td1/state-E.jsonl). Le CSV B est abrégé ; la consolidation utilise son JSONL complet, sans inventer les champs absents. Les autres différences de retours à la ligne SQL entre CSV et JSONL n'affectent pas les montants.
 
 Le squelette prévoit la température 0, trois secondes entre requêtes, 45 secondes de timeout et au plus une reprise par cellule sur les reprises d'exécution. Les plafonds et paramètres de raisonnement sont ceux du JSON fourni. Les traces n'enregistrent pas le corps HTTP complet ; elles ne prouvent donc pas indépendamment tous les paramètres utilisés par chaque opérateur.
 
@@ -69,7 +69,7 @@ L'audit a détecté des conversions Git LF/CRLF dans les trois CSV de données e
 
 ## Portefeuille et hypothèse de routage
 
-Le [portefeuille fourni](../portefeuille-modeles-en.md) est conservé. Les indices de GPT-OSS et Qwen viennent de sa photographie du 28 septembre 2026 ; sa source ne fournit pas l'URL précise du classement historique. Aucun indice comparable documenté n'est inventé pour Cohere et Dots.
+Le [portefeuille fourni](../td1/portefeuille-modeles-en.md) est conservé. Les indices de GPT-OSS et Qwen viennent de sa photographie du 28 septembre 2026 ; sa source ne fournit pas l'URL précise du classement historique. Aucun indice comparable documenté n'est inventé pour Cohere et Dots.
 
 Les tarifs payants documentés pour les mêmes identifiants GPT-OSS et Qwen ont été consultés le 21 octobre 2026 dans le [catalogue Groq](https://console.groq.com/docs/models). Les pages consultées pour [Cohere](https://openrouter.ai/cohere/north-mini-code:free) et [Dots](https://openrouter.ai/dots-studio/dots-3-note-preview:free) ne documentent que les routes gratuites : les tarifs payants sont N/A, avec justification. Les dates et sources figurent dans la synthèse.
 

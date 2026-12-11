@@ -79,7 +79,7 @@ RESOURCES = {
     "access": (HERE / "check_access.py", HERE / "acces-modeles" / "check_access.py"),
     "sandbox": (HERE / "sandbox_sqlite.py", PROTOTYPE / "sandbox_sqlite.py"),
     "schema": (HERE / "schema.sql", PROTOTYPE / "schema.sql"),
-    "db": (HERE / "data" / "boutique.sqlite", PROTOTYPE / "data" / "seed-20260925" / "boutique.sqlite"),
+    "db": (HERE.parent / "data" / "boutique.sqlite", PROTOTYPE / "data" / "seed-20260925" / "boutique.sqlite"),
     "questions": (HERE / "questions-td1.json", HERE / "kit-td1" / "questions-td1.json"),
     "models": (HERE / "modeles-autorises.json", HERE / "acces-modeles" / "modeles-autorises.json"),
     "reference": (HERE / "reference-td1.csv", HERE / "kit-td1" / "reference-td1.csv"),

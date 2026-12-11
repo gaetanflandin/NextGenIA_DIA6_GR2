@@ -3,7 +3,7 @@
 
 Run from the root of the repository:
     python3 td3/outcomes.py
-Reads traces-td1.csv, reference-td1.csv, skeleton-multi-llm-en.py (vote_k_sur_n),
+Reads td1/traces-td1.csv, td1/reference-td1.csv, td1/skeleton-multi-llm-en.py (vote_k_sur_n),
 td3/traces-day-model.csv, td3/day-prices.csv, td3/configurations.json and, if present,
 td3/routing-rule.csv (case_id,panel,k : panel = model ids separated by "|").
 Writes td3/outcomes.csv, td3/outcomes-by-question.csv and td3/decision-tables.md.
@@ -61,12 +61,12 @@ def main():
     args = parser.parse_args()
     root = args.root
 
-    reference = {r["case_id"]: int(r["revenue_cents"]) for r in read(root / "reference-td1.csv")}
-    rows = read(root / "traces-td1.csv") + read(HERE / "traces-day-model.csv")
+    reference = {r["case_id"]: int(r["revenue_cents"]) for r in read(root / "td1" / "reference-td1.csv")}
+    rows = read(root / "td1" / "traces-td1.csv") + read(HERE / "traces-day-model.csv")
     prices = {r["model_id"]: (float(r["input_usd_per_million"]), float(r["output_usd_per_million"]))
               for r in read(HERE / "day-prices.csv") if r["input_usd_per_million"] != "N/A"}
     config = json.loads((HERE / "configurations.json").read_text(encoding="utf-8"))
-    vote = load_vote(root / "skeleton-multi-llm-en.py")
+    vote = load_vote(root / "td1" / "skeleton-multi-llm-en.py")
 
     traces = {}
     for row in sorted(rows, key=lambda r: r["date_utc"]):  # stable: last row = last attempt

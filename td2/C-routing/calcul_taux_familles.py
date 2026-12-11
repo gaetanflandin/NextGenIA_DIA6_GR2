@@ -32,7 +32,7 @@ FAMILY_ORDER = [
     "combinations",
 ]
 
-comp_path = Path("model-question-comparison-en.csv")
+comp_path = Path(__file__).resolve().parents[2] / "td1" / "model-question-comparison-en.csv"
 records = []
 
 with comp_path.open(encoding="utf-8", newline="") as f:
@@ -58,7 +58,7 @@ for model, case, status in records:
             stats[(model, fam)][2].append(case)
 
 # Export CSV propre (taux + cellules réussies par famille)
-csv_path = Path("taux-familles-td2.csv")
+csv_path = Path(__file__).resolve().parent / "taux-familles-td2.csv"
 fieldnames = [
     "model_id",
     "period_rate", "period_cells",

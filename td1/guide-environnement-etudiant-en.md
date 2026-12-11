@@ -1,6 +1,6 @@
 # Set up your environment (prerequisite)
 
-> Final. Pack 2026-10-18-students-1. Set your machine up with [Before TD 1](../before-td1-en.html).
+> Final. Pack 2026-10-18-students-1. Set your machine up with Before TD 1 (`../before-td1-en.html`; source not included in this repository).
 
 Finish installation and access checks **by 18 October 2026 inclusive**, before the 21 October session. Start by downloading and extracting the student archive. Keep the files together, then open a terminal in the extracted `kit-td1` folder. Show the saved passing check during the fifteen-minute opening.
 
@@ -75,8 +75,8 @@ session and keep its files together, without renaming or moving any of them:
   files and `data/manifest.json`, which carries their SHA-256 fingerprints.
   There is no generation script: every sub-group works on the same base, byte
   for byte, and never modifies it;
-- the assignment [enonce-td1-en](enonce-td1-en.html), the protocol [consigne-etudiante-en](consigne-etudiante-en.html)
-  and the twenty questions [questions-td1-en](questions-td1-en.html), with the template
+- the assignment enonce-td1-en (`enonce-td1-en.html`; source not included in this repository), the protocol [consigne-etudiante-en](consigne-etudiante-en.md)
+  and the twenty questions [questions-td1-en](questions-td1-en.md), with the template
   `reference-td1.csv` that you fill in during the session;
 - the orchestrator skeleton `skeleton-multi-llm-en.py` and its sandbox
   `sandbox_sqlite.py`;

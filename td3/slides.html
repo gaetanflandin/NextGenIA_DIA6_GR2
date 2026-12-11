@@ -14,7 +14,7 @@ h1{font-size:31px;margin:0 0 16px;color:#123a6b}table{border-collapse:collapse;w
 <li><b>Cause:</b> both miss customers still aged 25 whose birthday comes later in the year (year difference 26). Missing revenue: 439570 cents.</li>
 <li><b>C19, with the day model:</b> gpt-oss-120b and ling-3.0 both return 0. The reference is 1990 cents. Both keep only customers whose 25th birthday is that day.</li>
 <li><b>What would have detected it:</b> a deterministic check of the age in SQL, or a reference. Not the vote.</li></ul>
-<small>Sources: td3/outcomes-by-question.csv; reports/td2/B-consensus/td2_PartB.md; delta_c10.py</small></section>
+<small>Sources: td3/outcomes-by-question.csv; reports/td2/B-consensus/td2_PartB.md; td2/B-consensus/delta_c10.py</small></section>
 <section><h1 style="font-size:29px">TD 3. For a figure shown to a customer: the fully priced 2-of-3 quorum</h1>
 <p><b>gpt-oss-120b + gpt-oss-20b + qwen3.8-27b, k = 2.</b> Check: without two equal values, a person answers. Assumptions (Lecture 3): error 200 USD, abstention 2 USD.</p>
 <table><tr><th>Per question, USD excl. tax</th><th>Wrong</th><th>No answer</th><th>Calls, API equivalent</th><th>Calls, real spend</th><th>Total cost</th></tr>

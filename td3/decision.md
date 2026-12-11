@@ -2,7 +2,7 @@
 
 Rebuild every figure from the root of the repository: `python td3/outcomes.py`.
 It writes `td3/outcomes.csv`, `td3/outcomes-by-question.csv` and `td3/decision-tables.md`.
-The votes are decided by our `vote_k_sur_n` (`skeleton-multi-llm-en.py`); the reference is compared afterwards.
+The votes are decided by our `vote_k_sur_n` (`td1/skeleton-multi-llm-en.py`); the reference is compared afterwards.
 
 ## 1. Use case and cost of an error
 

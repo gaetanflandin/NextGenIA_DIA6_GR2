@@ -6,7 +6,7 @@ The preliminary checks below are followed by Pair A's completed cross-review of 
 
 ## C10: independent 2-of-3 check
 
-`atelier-vote.py`, `PANEL` and `proposals_for`, specifies the three members below, using the last matching real trace per member; an invalid or empty value does not vote. The C10 rows in `traces-td1.csv` give:
+`td2/A-quorum/atelier-vote.py`, `PANEL` and `proposals_for`, specifies the three members below, using the last matching real trace per member; an invalid or empty value does not vote. The C10 rows in `td1/traces-td1.csv` give:
 
 | Panel member (provider:model) | Value, cents | Trace verdict |
 |---|---:|---|
@@ -14,9 +14,9 @@ The preliminary checks below are followed by Pair A's completed cross-review of 
 | openrouter:cohere/north-mini-code:free | 119410 | incorrect |
 | groq:qwen/qwen3.8-27b | 119410 | incorrect |
 
-Counting the actual values gives 119410 twice and 558980 once. Therefore 119410 reaches k=2, with 2/3 votes. The separately evaluated reference is 558980 cents, so this is an **incorrect consensus**, short by 439570 cents. `decisions-vote-td2.csv`, C10, records the same value, voters, reference and false-consensus verdict. The 20B model is not a member of this panel, even though its C10 trace is correct.
+Counting the actual values gives 119410 twice and 558980 once. Therefore 119410 reaches k=2, with 2/3 votes. The separately evaluated reference is 558980 cents, so this is an **incorrect consensus**, short by 439570 cents. `td2/B-consensus/decisions-vote-td2.csv`, C10, records the same value, voters, reference and false-consensus verdict. The 20B model is not a member of this panel, even though its C10 trace is correct.
 
-`reference-td1.csv`, C10, supplies the reference SQL and 558980. Executing that SQL against `data/boutique.sqlite` returns 558980. It computes completed age at each order date by subtracting one when the order's month-day precedes the birthday, then sums quantity times price for age 25. `delta_c10.py` identifies 439570 cents in orders where the year difference is 26 but completed age is 25, matching the difference above. Reproduce from the root with `python delta_c10.py` and `python atelier-vote.py --traces traces-td1.csv --case C10`; the latter also exercises the existing vote implementation, independently of the manual count above.
+`td1/reference-td1.csv`, C10, supplies the reference SQL and 558980. Executing that SQL against `data/boutique.sqlite` returns 558980. It computes completed age at each order date by subtracting one when the order's month-day precedes the birthday, then sums quantity times price for age 25. `td2/B-consensus/delta_c10.py` identifies 439570 cents in orders where the year difference is 26 but completed age is 25, matching the difference above. Reproduce from the root with `python td2/B-consensus/delta_c10.py` and `python td2/A-quorum/atelier-vote.py --traces td1/traces-td1.csv --case C10`; the latter also exercises the existing vote implementation, independently of the manual count above.
 
 ## Preliminary cost checks
 
@@ -34,11 +34,11 @@ Counting the actual values gives 119410 twice and 558980 once. Therefore 119410 
 
 For example, the full 20B equivalent is `(12814 × 0.17 + 5750 × 0.36) / 1000000 = 0.00424838`; the 120B equivalent is `(12814 × 0.33 + 4885 × 0.71) / 1000000 = 0.00769697`. For the TD2 panel, Qwen adds `(12598 × 0.80 + 2761 × 4.00) / 1000000 = 0.02112240`; adding 120B yields 0.02881937. Cohere has no documented exact-model paid rate, so this is only a subtotal. The day panel subtotal is 0.00769697 + 0.00424838 = 0.01194535; its replayed day model has no documented exact-model paid route. For routing, 120B contributes 0.00177428 and 20B 0.00150682; the ten Cohere calls remain unpriced. A zero subtotal for the day model means no attempts were priced, not that its paid equivalent is zero. Per-question full equivalents are 0.000212419 and 0.0003848485 USD for the two complete single-model configurations; the fully priced quorum is 0.0016533875 USD per question; other full equivalents and per-question equivalents remain N/A.
 
-The routing result depends on the scenario and family assignments in `td3/compute_costs.py` and its calls to `atelier-routage.py`; its selected calls are recorded in `td3/routing-decisions.csv`. Replay usage is historical, not a new experiment. These preliminary checks cover arithmetic and recorded assumptions; the later cross-review independently checks Pair B's fixed-panel outcomes. External prices and trace completeness are not independently verified.
+The routing result depends on the scenario and family assignments in `td3/compute_costs.py` and its calls to `td2/C-routing/atelier-routage.py`; its selected calls are recorded in `td3/routing-decisions.csv`. Replay usage is historical, not a new experiment. These preliminary checks cover arithmetic and recorded assumptions; the later cross-review independently checks Pair B's fixed-panel outcomes. External prices and trace completeness are not independently verified.
 
 ## Actual spending evidence and remaining work
 
-No dated Groq account billing record, invoice, or account-specific confirmation of the plan used for these calls was found in the repository. `five-model-summary-en.csv` and `consigne-etudiante-en.md` describe the Free-plan protocol; `methode-cout-en.md`, step 2, explicitly labels its verified account example fictional. Neither establishes actual spending for this batch. The Groq-containing configurations therefore correctly retain N/A actual spend. OpenRouter native zero and replay evidence are identified separately in the table; replay indicates no new consumption, not independent Groq billing proof. The optional `td3/free-plan-evidence.csv` is absent. If supplied later, its date, source and model-specific account evidence must actually establish the applicable charges before a zero is used: the script accepts nonempty fields without validating that inference.
+No dated Groq account billing record, invoice, or account-specific confirmation of the plan used for these calls was found in the repository. `td1/five-model-summary-en.csv` and `td1/consigne-etudiante-en.md` describe the Free-plan protocol; `td1/methode-cout-en.md`, step 2, explicitly labels its verified account example fictional. Neither establishes actual spending for this batch. The Groq-containing configurations therefore correctly retain N/A actual spend. OpenRouter native zero and replay evidence are identified separately in the table; replay indicates no new consumption, not independent Groq billing proof. The optional `td3/free-plan-evidence.csv` is absent. If supplied later, its date, source and model-specific account evidence must actually establish the applicable charges before a zero is used: the script accepts nonempty fields without validating that inference.
 
 The preliminary section above records the state before Pair B completed its work. The final cross-review follows. The blank-template header mentioned in `td3/README.md` remains unverified.
 
@@ -50,10 +50,10 @@ The preliminary section above records the state before Pair B completed its work
 
 ### Independent calculation
 
-Read `traces-td1.csv` and `td3/traces-day-model.csv` as CSV, select each configured model and C01–C20, count equal valid numeric values independently of Pair B's vote code, then compare the winner with `reference-td1.csv`. There is one recorded row per model and question in these inputs. For the recommended panel all 60 calls have usage and prices; 19 answers match, none are wrong, and C19 has no majority. In C19 the 120B, 20B and Qwen trace values are respectively 0, 1990 and 83580 cents; the reference is 1990. The independent result is therefore:
+Read `td1/traces-td1.csv` and `td3/traces-day-model.csv` as CSV, select each configured model and C01–C20, count equal valid numeric values independently of Pair B's vote code, then compare the winner with `td1/reference-td1.csv`. There is one recorded row per model and question in these inputs. For the recommended panel all 60 calls have usage and prices; 19 answers match, none are wrong, and C19 has no majority. In C19 the 120B, 20B and Qwen trace values are respectively 0, 1990 and 83580 cents; the reference is 1990. The independent result is therefore:
 
 - Error rate: 0/20 = **0%**; abstention rate: 1/20 = **5%**. The remaining 19/20 = 95% are correct. These are batch frequencies, not out-of-sample guarantees.
-- `td3/day-prices.csv` records the following per-million input/output USD rates, dated 2026-12-02. Token totals come directly from the 20 matching `traces-td1.csv` rows per model, and are cross-checkable in `td3/cost-evidence.csv` under the separate 120B and 20B configurations and the Qwen calls in `2-of-3 quorum of TD 2`:
+- `td3/day-prices.csv` records the following per-million input/output USD rates, dated 2026-12-02. Token totals come directly from the 20 matching `td1/traces-td1.csv` rows per model, and are cross-checkable in `td3/cost-evidence.csv` under the separate 120B and 20B configurations and the Qwen calls in `2-of-3 quorum of TD 2`:
 
 | Groq model | Input / output tokens | Input / output USD per million | API equivalent USD |
 |---|---:|---:|---:|
