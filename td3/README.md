@@ -98,7 +98,7 @@ and `td3/routing-decisions-modified.csv`, without changing the first table.
 It models the supplied `modified-case-en.md`: one simulated HTTP 404 per
 withdrawn 120B call, no counters, zero cost, no value, quorum unchanged.
 Both 120B routes are removed from the fallback pool. The four level-3
-routing cases then abstain. Outcome columns remain Pair B's responsibility
+routing cases then abstain. Pair B filled the outcome columns
 (the independent check is available by adding `--outcomes`).
 No new calls or actual consumption are implied by this simulation.
 
@@ -112,8 +112,9 @@ No new calls or actual consumption are implied by this simulation.
   `traces-td1.csv` predates the reorganization; the file is now
   [td1/traces-td1.csv](../td1/traces-td1.csv).
 
-The Pair C review covers the original 120B cost example, not modified-case
-outcomes or the final modified-case decision, which remain outstanding.
+The Pair C review covers the original 120B cost example. The modified-case
+outcomes and decision are in [modified-case.md](modified-case.md); rebuild them
+with `python td3/outcomes.py --modified`.
 
 ## Course references
 

@@ -110,7 +110,7 @@ Zero token totals for 120B alone indicate no simulated consumed tokens, not meas
 
 For C02, C08, C09 and C11, routing first attempts 120B, removes both routes serving that model and finds no remaining difficulty-3 resource; it abstains without an extra fallback call. Its known subtotal falls by $0.00177428. See the [modified routing decisions](../td3/routing-decisions-modified.csv) and [Pair A explanation](../td3/modified-case.md).
 
-**No updated decision has been validated in the available work.** Modified-case outcome columns are reserved and blank; validated right/wrong/abstention counts and a comparison of the new recommendation's total cost with the original remain outstanding. Lower call cost alone cannot determine the new decision.
+**Updated decision (Pair B).** With the withdrawal, the fully priced quorum gives 12 right, 0 wrong and 8 abstentions, for a total of $0.801269 per question. It stays the recommended configuration: it keeps the lowest complete total, with no wrong figure shown. The withdrawal costs $0.699615 per question for our use case, because a person now answers 8 questions out of 20 instead of 1. The counts of each line, the decision and the difference are in the [modified case](../td3/modified-case.md), and the results per question in [outcomes-by-question-modified.csv](../td3/outcomes-by-question-modified.csv).
 
 ## 7. Cross-review and reproducibility
 
@@ -124,10 +124,11 @@ From the repository root, offline reproduction is available through:
 python td3/compute_costs.py
 python td3/compute_costs.py --modified
 python td3/outcomes.py
+python td3/outcomes.py --modified
 python td3/analyse.py
 ```
 
-The cost script preserves existing outcome columns by default when panel and threshold match. The outcomes script rewrites Pair B's original-case output files; it has no modified-case mode. Save any subsequent contributions before regenerating outputs. No credentials or live requests are needed for these commands.
+The cost script preserves existing outcome columns by default when panel and threshold match. The outcomes script rewrites Pair B's output files, for the original case or, with `--modified`, for the modified case. Save any subsequent contributions before regenerating outputs. No credentials or live requests are needed for these commands.
 
 ## 8. Limitations
 
@@ -135,4 +136,4 @@ The estimates use a small, reused batch and do not provide a general model ranki
 
 ## 9. Conclusion
 
-For the original batch and assumed losses, the fully priced quorum offers the lowest complete calculated decision cost, with one abstention and no observed error. The tipping point shows how that choice depends on the loss assigned to an error, while the confidence intervals show substantial uncertainty around the observed frequencies. The 120B withdrawal reduces calculated call costs but also removes a quorum member; completing the modified-case outcome review and decision is necessary before recommending a replacement policy.
+For the original batch and assumed losses, the fully priced quorum offers the lowest complete calculated decision cost, with one abstention and no observed error. The tipping point shows how that choice depends on the loss assigned to an error, while the confidence intervals show substantial uncertainty around the observed frequencies. The 120B withdrawal reduces calculated call costs but also removes a quorum member: the recommendation stays the same, at $0.801269 per question instead of $0.101653, because abstentions rise from 1 to 8 out of 20.

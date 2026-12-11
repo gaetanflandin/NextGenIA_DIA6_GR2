@@ -20,10 +20,11 @@ python td2/C-routing/atelier-routage.py
 python td3/compute_costs.py
 python td3/compute_costs.py --modified
 python td3/outcomes.py
+python td3/outcomes.py --modified
 ```
 
-The cost commands regenerate their CSV tables and evidence, preserving existing outcome columns when panel and threshold match. The outcomes command rewrites Pair B's three original-case output files; save other contributions before running it. It has no modified-case mode. The notebook files are intended to run with `td1/` as their working directory and require their own optional notebook dependencies. The access checker and live `--run` mode can contact providers and are not part of offline reproduction.
+The cost commands regenerate their CSV tables and evidence, preserving existing outcome columns when panel and threshold match. The outcomes command rewrites Pair B's output files, for the original case or, with `--modified`, for the modified case; save other contributions before running it. The notebook files are intended to run with `td1/` as their working directory and require their own optional notebook dependencies. The access checker and live `--run` mode can contact providers and are not part of offline reproduction.
 
-TD2 reviews `review-1.md` and `review-2.md` for each pair were not found in the merged source and have not been fabricated. The TD3 modified-case outcome review and decision remain outstanding where not otherwise documented.
+TD2 reviews `review-1.md` and `review-2.md` for each pair were not found in the merged source and have not been fabricated. The TD3 modified-case outcomes and decision are in [td3/modified-case.md](td3/modified-case.md).
 
 Pair C's TD3 cost review is present; its reviewer names remain placeholders.

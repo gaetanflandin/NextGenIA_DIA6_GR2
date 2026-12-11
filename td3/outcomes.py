@@ -3,10 +3,12 @@
 
 Run from the root of the repository:
     python3 td3/outcomes.py
+    python3 td3/outcomes.py --modified   # Step 5: openai/gpt-oss-120b is withdrawn (HTTP 404)
 Reads td1/traces-td1.csv, td1/reference-td1.csv, td1/skeleton-multi-llm-en.py (vote_k_sur_n),
 td3/traces-day-model.csv, td3/day-prices.csv, td3/configurations.json and, if present,
 td3/routing-rule.csv (case_id,panel,k : panel = model ids separated by "|").
-Writes td3/outcomes.csv, td3/outcomes-by-question.csv and td3/decision-tables.md.
+Writes td3/outcomes.csv, td3/outcomes-by-question.csv and td3/decision-tables.md
+(with the suffix -modified for the modified case).
 """
 import argparse
 import csv
@@ -16,6 +18,7 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
+WITHDRAWN = "openai/gpt-oss-120b"  # td3/modified-case-en.md
 CASES = [f"C{i:02d}" for i in range(1, 21)]
 HERE = Path(__file__).resolve().parent
 
@@ -58,6 +61,8 @@ def call_cost(row, prices):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=HERE.parent)
+    parser.add_argument("--modified", action="store_true",
+                        help="modified case of the day: every call to the withdrawn model is refused")
     args = parser.parse_args()
     root = args.root
 
@@ -67,6 +72,12 @@ def main():
               for r in read(HERE / "day-prices.csv") if r["input_usd_per_million"] != "N/A"}
     config = json.loads((HERE / "configurations.json").read_text(encoding="utf-8"))
     vote = load_vote(root / "td1" / "skeleton-multi-llm-en.py")
+
+    if args.modified:  # one refused call per question: no value, no token counter, HTTP 404
+        for row in rows:
+            if row["model_requested"] == WITHDRAWN:
+                row.update(value="", verdict="error", http_status="404",
+                           tokens_prompt="", tokens_completion="")
 
     traces = {}
     for row in sorted(rows, key=lambda r: r["date_utc"]):  # stable: last row = last attempt
@@ -125,7 +136,7 @@ def main():
         abstentions = count["no_answer"] / 20 * config["cost_abstention_usd"]
         table.append({"configuration": name, **count, "wrong_cases": " ".join(wrong),
                       "no_answer_cases": " ".join(abstained), "attempts": len(calls),
-                      "coverage": f"{len(costed)}/{len(known)}",
+                      "coverage": f"{len(costed)}/{len(known)}" if known else "N/A",
                       "calls_usd_per_question": "N/A" if per_question is None else f"{per_question:.6f}",
                       "errors_usd_per_question": f"{errors:.4f}",
                       "abstentions_usd_per_question": f"{abstentions:.4f}",
@@ -133,7 +144,8 @@ def main():
                       "total_usd_per_question": "N/A" if per_question is None
                       else f"{per_question + errors + abstentions:.6f}"})
 
-    for filename, data in (("outcomes.csv", table), ("outcomes-by-question.csv", detail)):
+    suffix = "-modified" if args.modified else ""
+    for filename, data in ((f"outcomes{suffix}.csv", table), (f"outcomes-by-question{suffix}.csv", detail)):
         with open(HERE / filename, "w", encoding="utf-8", newline="") as handle:
             writer = csv.DictWriter(handle, fieldnames=list(data[0]))
             writer.writeheader()
@@ -150,7 +162,7 @@ def main():
                      f"{r['errors_usd_per_question']} | {r['abstentions_usd_per_question']} | "
                      f"{r['errors_plus_abstentions_usd']} | {r['total_usd_per_question']} |")
     text = "\n".join(lines) + "\n"
-    (HERE / "decision-tables.md").write_text(text, encoding="utf-8")
+    (HERE / f"decision-tables{suffix}.md").write_text(text, encoding="utf-8")
     print(text)
     for r in table:
         print(f"{r['configuration']}: wrong [{r['wrong_cases']}], no answer [{r['no_answer_cases']}]")

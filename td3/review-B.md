@@ -39,7 +39,9 @@ Check: at E = 2.02537 both configurations cost 0.10165 USD per question.
 
 ## 3. What was fixed
 
-At the reviewed commit, findings 3 to 5 are open. We give pair C the values to add to `td3/analysis.md`:
+Pair C added the missing figures in commit `cbe108f`, after this review: findings 3 and 4 are fixed, and finding 5 now has a figure. One point stays open on finding 5: `td3/analysis.md` compares the quorum at its upper bound with `gpt-oss-120b` at its observed rate, while we compare both at their upper bounds.
+
+The values that we gave to pair C:
 
 - **Finding 3:** the tipping point is 2.03 USD per error. Below, `gpt-oss-120b` alone is cheaper; above, the quorum is cheaper. Our use case is at 200 USD per error, so the quorum applies.
 - **Finding 4:** 0 wrong of 20, interval 0 % to 16.1 %.
