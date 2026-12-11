@@ -1,0 +1,13 @@
+{
+  "use_case": "figure shown to the customer",
+  "cost_error_usd": 200,
+  "cost_abstention_usd": 2,
+  "configurations": [
+    {"name": "gpt-oss-20b alone", "panel": ["openai/gpt-oss-20b"], "k": 1},
+    {"name": "gpt-oss-120b alone", "panel": ["openai/gpt-oss-120b"], "k": 1},
+    {"name": "day model alone", "panel": ["inclusionai/ling-3.0-flash-sante:free"], "k": 1},
+    {"name": "2-of-3 quorum of TD 2", "panel": ["openai/gpt-oss-120b", "cohere/north-mini-code:free", "qwen/qwen3.8-27b"], "k": 2},
+    {"name": "2-of-3 quorum of the day", "panel": ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "inclusionai/ling-3.0-flash-sante:free"], "k": 2},
+    {"name": "2-of-3 quorum fully priced", "panel": ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"], "k": 2}
+  ]
+}
