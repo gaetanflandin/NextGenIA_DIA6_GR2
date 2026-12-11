@@ -90,7 +90,7 @@ Below that value, 120B alone is cheaper under the observed frequencies; above it
 
 For the day model, 2 errors in 20 yield an observed 10% error rate and a Wilson 95% interval of approximately **2.8%–30.1%**. For the recommended quorum, 0 errors in 20 yield approximately **0%–16.1%**. These intervals use a binomial model with \(z=1.96\); the related, deliberately selected questions challenge its independence and representativeness assumptions.
 
-Pair C applies the quorum's 16.11% upper bound as a stress scenario: at $200 per error, its error component is about $32.22 per question, and adding $0.10 abstention cost and $0.001653 calls gives about **$32.32**. This exceeds 120B's *observed* $10.000385 total. Pair B's [review](../td3/review-B.md) instead compares upper bounds for both configurations: using approximately 23.6% for 120B gives about $47.20, versus approximately $32.30 for the quorum using a rounded 16.1%. These are different scenario comparisons, not evidence that one model is definitively better. The intervals overlap, and a valid comparative uncertainty analysis would need a suitable paired, representative sample.
+The decision is read again at the upper bounds. With an error rate of 16.1%, the quorum costs about **$32.30** per question at $200 per error, including $0.10 of abstentions and $0.001653 of calls. This exceeds 120B's *observed* $10.000385, but 120B at its own upper bound, 23.6%, costs about **$47.20**: the recommendation holds when both are read at their upper bounds. The intervals overlap, so this is not evidence that one configuration is definitively better; a valid comparison would need a suitable paired, representative sample.
 
 ## 6. Modified case — Withdrawal of GPT-OSS-120B
 
@@ -114,7 +114,7 @@ For C02, C08, C09 and C11, routing first attempts 120B, removes both routes serv
 
 ## 7. Cross-review and reproducibility
 
-The [Pair A cross-review](../td3/review-A.md) independently recounts the recommended original quorum, confirms 19 correct, 0 wrong and 1 abstention, and reproduces its cost and decision total. Pair B's [review of Pair C](../td3/review-B.md) checks the tipping-point formula and Wilson intervals; its historical findings should be read alongside the current [analysis](../td3/analysis.md), which contains the numerical additions. The [slides](../td3/slides.html) present the group's decision and analysis.
+The [Pair A cross-review](../td3/review-A.md) independently recounts the recommended original quorum, confirms 19 correct, 0 wrong and 1 abstention, and reproduces its cost and decision total. Pair B's [review of Pair C](../td3/review-B.md) checks the tipping-point formula and Wilson intervals; its historical findings should be read alongside the current [analysis](../td3/analysis.md), which contains the numerical additions. The [slides](../td3/slides.html) present the group's decision and analysis, and [slide3-sources.md](../td3/slide3-sources.md) links each figure of the third slide to its evidence.
 
 Pair C's [review of Pair A](../td3/review-C.md) checks the original GPT-OSS-120B cost. Its C19 example uses 662 input and 417 output tokens at the recorded $0.33/$0.71 per million, giving $0.00051453; the 20-call sum is $0.00769697, or $0.0003848485 per question ($0.000385 rounded). These figures agree with the [TD1 traces](../td1/traces-td1.csv), [price file](../td3/day-prices.csv), [attempt evidence](../td3/cost-evidence.csv) and [configuration table](../td3/configuration-comparison-en.csv). The reviewers are Cyriaque DE VAUMAS and Kristen GRU. Its scope is the original cost calculation; it does not validate modified-case outcomes or a new decision.
 
@@ -126,6 +126,7 @@ python td3/compute_costs.py --modified
 python td3/outcomes.py
 python td3/outcomes.py --modified
 python td3/analyse.py
+python td3/slide3_figures.py
 ```
 
 The cost script preserves existing outcome columns by default when panel and threshold match. The outcomes script rewrites Pair B's output files, for the original case or, with `--modified`, for the modified case. Save any subsequent contributions before regenerating outputs. No credentials or live requests are needed for these commands.
