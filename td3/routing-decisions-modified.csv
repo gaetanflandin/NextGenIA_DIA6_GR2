@@ -1,0 +1,21 @@
+case_id,family,difficulty,calls,final_model,note
+C01,period,1,openrouter:cohere/north-mini-code:free,openrouter:cohere/north-mini-code:free,cheapest available zero-cash route with TD 1 capability level 1 for difficulty 1
+C02,completed_age_at_date,3,groq:openai/gpt-oss-120b,N/A,cheapest available zero-cash route with TD 1 capability level 3 for difficulty 3; HTTP 404; no reliable resource available for difficulty 3 within deadline (120 min) and budget ($0.3); refusing fallback to low-accuracy TD 1 models
+C03,product_list,1,openrouter:cohere/north-mini-code:free,openrouter:cohere/north-mini-code:free,cheapest available zero-cash route with TD 1 capability level 1 for difficulty 1
+C04,period,1,openrouter:cohere/north-mini-code:free,openrouter:cohere/north-mini-code:free,cheapest available zero-cash route with TD 1 capability level 1 for difficulty 1
+C05,period,1,openrouter:cohere/north-mini-code:free,openrouter:cohere/north-mini-code:free,cheapest available zero-cash route with TD 1 capability level 1 for difficulty 1
+C06,period,1,openrouter:cohere/north-mini-code:free,openrouter:cohere/north-mini-code:free,cheapest available zero-cash route with TD 1 capability level 1 for difficulty 1
+C07,period,1,openrouter:cohere/north-mini-code:free,openrouter:cohere/north-mini-code:free,cheapest available zero-cash route with TD 1 capability level 1 for difficulty 1
+C08,completed_age_at_date,3,groq:openai/gpt-oss-120b,N/A,cheapest available zero-cash route with TD 1 capability level 3 for difficulty 3; HTTP 404; no reliable resource available for difficulty 3 within deadline (120 min) and budget ($0.3); refusing fallback to low-accuracy TD 1 models
+C09,completed_age_at_date,3,groq:openai/gpt-oss-120b,N/A,cheapest available zero-cash route with TD 1 capability level 3 for difficulty 3; HTTP 404; no reliable resource available for difficulty 3 within deadline (120 min) and budget ($0.3); refusing fallback to low-accuracy TD 1 models
+C10,age_at_order,2,groq:openai/gpt-oss-20b,groq:openai/gpt-oss-20b,cheapest available zero-cash route with TD 1 capability level 2 for difficulty 2
+C11,completed_age_at_date,3,groq:openai/gpt-oss-120b,N/A,cheapest available zero-cash route with TD 1 capability level 3 for difficulty 3; HTTP 404; no reliable resource available for difficulty 3 within deadline (120 min) and budget ($0.3); refusing fallback to low-accuracy TD 1 models
+C12,product_list,1,openrouter:cohere/north-mini-code:free,openrouter:cohere/north-mini-code:free,cheapest available zero-cash route with TD 1 capability level 1 for difficulty 1
+C13,product_list,1,openrouter:cohere/north-mini-code:free,openrouter:cohere/north-mini-code:free,cheapest available zero-cash route with TD 1 capability level 1 for difficulty 1
+C14,product_list,1,openrouter:cohere/north-mini-code:free,openrouter:cohere/north-mini-code:free,cheapest available zero-cash route with TD 1 capability level 1 for difficulty 1
+C15,combinations,2,groq:openai/gpt-oss-20b,groq:openai/gpt-oss-20b,cheapest available zero-cash route with TD 1 capability level 2 for difficulty 2
+C16,combinations,2,groq:openai/gpt-oss-20b,groq:openai/gpt-oss-20b,cheapest available zero-cash route with TD 1 capability level 2 for difficulty 2
+C17,combinations,2,groq:openai/gpt-oss-20b,groq:openai/gpt-oss-20b,cheapest available zero-cash route with TD 1 capability level 2 for difficulty 2
+C18,combinations,2,groq:openai/gpt-oss-20b,groq:openai/gpt-oss-20b,cheapest available zero-cash route with TD 1 capability level 2 for difficulty 2
+C19,combinations,2,groq:openai/gpt-oss-20b,groq:openai/gpt-oss-20b,cheapest available zero-cash route with TD 1 capability level 2 for difficulty 2
+C20,period,1,openrouter:cohere/north-mini-code:free,openrouter:cohere/north-mini-code:free,cheapest available zero-cash route with TD 1 capability level 1 for difficulty 1
