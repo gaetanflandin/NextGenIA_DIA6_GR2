@@ -56,17 +56,28 @@ The native cost field is empty; it is not evidence of zero actual spend.
   subtotal is partial, including zero when no paid price is available.
 - Coverage is costed attempts / known-usage attempts, not the answer rate.
 - A complete API equivalent is divided by all 20 questions.
-- Actual spend is separate. OpenRouter native zero is recorded in its traces.
-  Replay counters and native costs describe the original run, not new usage.
-  For Groq, `five-model-summary-en.csv` documents Free according to protocol
-  (21 October 2026), but the ZIP does not contain independent dated account
-  confirmation. Therefore actual spend is N/A for configurations containing
-  those calls until verified, rather than assuming zero.
-- If the team has dated evidence of the Free account actually used, create
-  `td3/free-plan-evidence.csv` with header
-  `provider,model_id,date,source,evidence` and one row per verified Groq model.
-  Cite a real file or dated account record; do not enter credentials.
-  Re-run the script to incorporate the verified zero. This file is optional.
+- Actual spend is separate from the API equivalent. OpenRouter native zero is
+  recorded in its traces; replay counters and native costs describe the original
+  run, not new usage. The raw missing Groq `cost_native` remains empty.
+- On 11 December 2026 the user confirmed that all group members used the Groq
+  Free plan during TD1. This is a retrospective group attestation of historical
+  usage. `td3/evidence/groq-free-plan-2026-12-11.png` shows a Free current
+  plan at $0; the screenshot itself shows neither a date nor account identity,
+  and cannot establish the plan or route used on 21 October. The date comes
+  from the supplied filename and context, not a visible timestamp.
+- `methode-cout-en.md`, steps 1 and 2, requires a dated check of the plan and
+  route actually used; if the plan cannot be verified, spend is N/A. The group
+  attestation and current screenshot do not document a dated historical
+  account/route check. Thus historical Groq spend remains N/A, including for
+  configurations containing those calls. This is an evidence limitation, not a
+  claim that the group incurred charges.
+- The optional `td3/free-plan-evidence.csv` has columns
+  `provider,model_id,date,source,evidence`. Populate it only with documented,
+  dated verification of the account and Free route actually used in TD1 for
+  each model. The script accepts complete rows but cannot validate the source;
+  the reviewer must verify it before running. A current screenshot or the
+  retrospective attestation alone does not meet that standard. Never include
+  credentials.
 - Routing: `atelier-routage.py` is imported and its `choose()` function called
   on the 20 cases. Family membership comes from `taux-familles-td2.csv` and
   `reports/td2/C-routing/rapport_routage.md`, section 3.2. Assumed scenario:

@@ -72,7 +72,8 @@ def main():
     prices = {(r["provider"], r["model_id"]): r for r in read(TD / "day-prices.csv")}
     references = {r["case_id"]: int(r["revenue_cents"]) for r in read(ROOT / "reference-td1.csv")}
     assert set(references) == set(CASES)
-    # Optional account evidence file: one line per verified provider/model.
+    # Historical account/route verification only: a current-plan screenshot or
+    # retrospective group confirmation alone does not verify the TD1 plan.
     proof_path = TD / "free-plan-evidence.csv"
     proofs = {}
     if proof_path.exists():
@@ -175,8 +176,8 @@ def main():
                         spend = ZERO
                         evidence.add(proofs[key])
                     else:
-                        limits.add(f"Actual Free account not independently verified: {label(key)}")
-                        evidence.add("five-model-summary-en.csv: Groq Free according to protocol; account proof pending")
+                        limits.add(f"TD1 Free plan and route not verified with dated historical evidence: {label(key)}")
+                        evidence.add("Group confirms TD1 Free usage (2026-12-11); historical plan/route verification pending; current-plan screenshot: td3/evidence/groq-free-plan-2026-12-11.png")
                 if cost is None: unknown_api = True
                 else: subtotal += cost
                 if spend is None: unknown_spend = True
